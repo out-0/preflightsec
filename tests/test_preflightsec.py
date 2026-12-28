@@ -380,6 +380,10 @@ class CodeTests(unittest.TestCase):
         self.assertEqual(parse_lock("pnpm-lock.yaml", "packages:\n\n  '@a/b@1.2.3':\n    x: 1\n  c@4.5.6(d@1.0.0):\n"), want)
         self.assertEqual(parse_lock("yarn.lock", '"@a/b@^1.0.0":\n  version "1.2.3"\n\nc@^4:\n  version "4.5.6"\n'), want)
         self.assertEqual(parse_lock("requirements.txt", "flask==2.0.1\nx>=1\n"), {("PyPI", "flask", "2.0.1")})
+        self.assertEqual(parse_lock("Pipfile.lock", json.dumps({
+            "default": {"flask": {"version": "==2.0.1"}, "local-pkg": {"path": "."}},
+            "develop": {"pytest": {"version": "==8.0.0"}},
+        })), {("PyPI", "flask", "2.0.1"), ("PyPI", "pytest", "8.0.0")})
 
 
 GIT = find_git(Path(__file__).resolve().parent)
